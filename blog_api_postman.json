@@ -12,19 +12,10 @@
       "name": "Posts",
       "item": [
         {
-          "name": "1. Create Post",
+          "name": "1. List Posts",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"title\": \"Introduction to Django REST Framework\",\n  \"content\": \"Django REST Framework is a powerful toolkit for building Web APIs.\",\n  \"author_name\": \"Sok Dara\",\n  \"category_name\": \"Programming\",\n  \"is_published\": true\n}"
-            },
+            "method": "GET",
+            "header": [],
             "url": {
               "raw": "127.0.0.1:8000/api/posts/",
               "host": [
@@ -44,10 +35,19 @@
           "response": []
         },
         {
-          "name": "2. List Posts",
+          "name": "2. Create Post",
           "request": {
-            "method": "GET",
-            "header": [],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction to Django REST Framework\",\n  \"content\": \"Django REST Framework is a powerful toolkit for building Web APIs.\",\n  \"author_name\": \"Sok Dara\",\n  \"category_name\": \"Programming\",\n  \"is_published\": true\n}"
+            },
             "url": {
               "raw": "127.0.0.1:8000/api/posts/",
               "host": [
@@ -129,7 +129,7 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "127.0.0.1:8000/api/posts/1/",
+              "raw": "127.0.0.1:8000/api/posts/4/",
               "host": [
                 "127",
                 "0",
@@ -140,7 +140,7 @@
               "path": [
                 "api",
                 "posts",
-                "1",
+                "4",
                 ""
               ]
             }
@@ -153,7 +153,30 @@
       "name": "Categories",
       "item": [
         {
-          "name": "6. Create Category",
+          "name": "6. List Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "127.0.0.1:8000/api/categories/",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "categories",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Create Category",
           "request": {
             "method": "POST",
             "header": [
@@ -185,12 +208,12 @@
           "response": []
         },
         {
-          "name": "7. List Categories",
+          "name": "8. View Category Detail",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "127.0.0.1:8000/api/categories/",
+              "raw": "127.0.0.1:8000/api/categories/2/",
               "host": [
                 "127",
                 "0",
@@ -201,6 +224,7 @@
               "path": [
                 "api",
                 "categories",
+                "2",
                 ""
               ]
             }
@@ -208,7 +232,7 @@
           "response": []
         },
         {
-          "name": "8. Update Category",
+          "name": "9. Update Category",
           "request": {
             "method": "PATCH",
             "header": [
@@ -222,7 +246,7 @@
               "raw": "{\n  \"is_active\": false\n}"
             },
             "url": {
-              "raw": "127.0.0.1:8000/api/categories/1/",
+              "raw": "127.0.0.1:8000/api/categories/2/",
               "host": [
                 "127",
                 "0",
@@ -233,7 +257,31 @@
               "path": [
                 "api",
                 "categories",
-                "1",
+                "2",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10. Delete category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "127.0.0.1:8000/api/categories/2/",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "categories",
+                "2",
                 ""
               ]
             }
@@ -246,7 +294,30 @@
       "name": "Authors",
       "item": [
         {
-          "name": "9. Create Author",
+          "name": "11. List Authors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "127.0.0.1:8000/api/authors/",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12. Create Author",
           "request": {
             "method": "POST",
             "header": [
@@ -278,12 +349,12 @@
           "response": []
         },
         {
-          "name": "10. List Authors",
+          "name": "13. View Author Detail",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "127.0.0.1:8000/api/authors/",
+              "raw": "127.0.0.1:8000/api/authors/2/",
               "host": [
                 "127",
                 "0",
@@ -294,6 +365,7 @@
               "path": [
                 "api",
                 "authors",
+                "2",
                 ""
               ]
             }
@@ -301,7 +373,7 @@
           "response": []
         },
         {
-          "name": "11. Update Author",
+          "name": "14. Update Author",
           "request": {
             "method": "PATCH",
             "header": [
@@ -315,7 +387,7 @@
               "raw": "{\n  \"bio\": \"An experienced Django developer.\"\n}"
             },
             "url": {
-              "raw": "127.0.0.1:8000/api/authors/1/",
+              "raw": "127.0.0.1:8000/api/authors/2/",
               "host": [
                 "127",
                 "0",
@@ -326,7 +398,7 @@
               "path": [
                 "api",
                 "authors",
-                "1",
+                "2",
                 ""
               ]
             }
@@ -334,12 +406,12 @@
           "response": []
         },
         {
-          "name": "12. Delete Author",
+          "name": "15. Delete Author",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "127.0.0.1:8000/api/authors/1/",
+              "raw": "127.0.0.1:8000/api/authors/2/",
               "host": [
                 "127",
                 "0",
@@ -350,7 +422,7 @@
               "path": [
                 "api",
                 "authors",
-                "1",
+                "2",
                 ""
               ]
             }
